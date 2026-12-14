@@ -1,4 +1,6 @@
-# lusc-atlas — which cells change when lung tissue becomes squamous cell carcinoma, and where they sit in the tumour
+# lusc-atlas: A Single-Cell and Spatial Atlas of Lung Squamous Cell Carcinoma
+
+<sub>How each type of cell changes when lung tissue becomes squamous cell carcinoma, and where those cells sit in the tumour.</sub>
 
 A reproducible single-cell + spatial study of **lung squamous cell carcinoma (LUSC)**. It merges two large public
 single-cell atlases of the lung, one healthy (**HLCA**) and one of lung tumours (**LuCA**), with a **10x Visium**
@@ -28,6 +30,10 @@ it**, so it matters what all of those cells are doing.
 The project asks one question: **what changes in each type of cell when lung tissue becomes LUSC, and where are
 those cells in the tissue?** It answers it by re-analysing public data. Nothing new was sequenced.
 
+After quality control the atlas holds **200,848 cells from 121 people in 15 studies**: 81 healthy donors
+(9 studies) and 40 LUSC patients (6 studies). 15 of those patients, from 4 studies, gave both tumour and adjacent
+normal tissue; they carry the main comparison.
+
 - **Single-cell RNA-seq** measures every cell separately, so a change in a few immune cells is not averaged away
   as it would be in bulk sequencing.
 - **Spatial transcriptomics** (Visium) measures gene expression on a tissue slide, so it shows which cells sit
@@ -36,7 +42,7 @@ those cells in the tissue?** It answers it by re-analysing public data. Nothing 
 ## What you can see
 
 The dashboard has one page per stage of the pipeline. Each page says what the stage does, why it is needed and how
-it is done; shows the results, computed from the data each time the page loads; and lists its caveats. A *Start
+it works; shows the results, computed from the data each time the page loads; and lists its caveats. A *Start
 here* page and a glossary explain how to read it without a single-cell background.
 
 <table>
@@ -145,7 +151,7 @@ Dataset, pinned by sha256 when the app starts. No paid service or API key is nee
 
 | Question | Method (v2, run 4) | Replaces (v1) |
 |---|---|---|
-| Which cells are malignant? | infercnvpy per patient × tissue, same-sample held-out null, two axes (signal + correlation), pre-registered acceptance check | — (not done) |
+| Which cells are malignant? | infercnvpy per patient × tissue, same-sample held-out null, two axes (signal + correlation), pre-registered acceptance check | — (not in v1) |
 | What changes in each cell type? | Pseudobulk PyDESeq2 on patient × tissue units, paired tumour vs adjacent-normal; thresholded test, per-study model, leave-one-study-out | cell-level Wilcoxon (pseudoreplication) |
 | Which pathways / TFs? | decoupler 2 — PROGENy, CollecTRI, Hallmark | GSEA with cells as samples |
 | Composition shifts? | paired NB GLM within the immune compartment + propeller + CLR; Milo (paired) | — |
@@ -275,20 +281,12 @@ docs/v1_report.pdf         original project report
 - Only immune cell types can be compared within patients; tumour-epithelium results cross atlases.
 - Pseudotime across donors describes transcriptional distance from healthy basal cells, not lineage.
 
-## Status and what's next
+## Open questions
 
-**Done:** v2.0 pipeline, four full runs, run 4 deployed with the Evidence/Context dashboard (2026-11-24).
+What the current results cannot settle, and how each could be addressed (details:
+[docs/design/OVERHAUL_RUN3.md](docs/design/OVERHAUL_RUN3.md) §6):
 
-**Next (in this order):**
-1. **Codebase cleanup** — remove dead or unwired code (incl. the parked agent/MCP prototype in
-   `src/lusc_atlas/agent/`), retire superseded run notes, make docs and code agree.
-2. **Architectural reasoning page** — for each design decision: why it was made, the alternatives, and why they
-   were not chosen.
-3. **Rerun skill** — one-shot reruns of the pipeline with a new contrast.
-
-**Open scientific items** (details: [docs/design/OVERHAUL_RUN3.md](docs/design/OVERHAUL_RUN3.md) §6):
-
-| Item | Next step |
+| Open question | How to address it |
 |---|---|
 | CNV false-positive check failed (7.9 % > 5 %, one study) | inspect that study's adjacent cells; pre-register a per-study reference rule, no tuning on these data |
 | Trajectory stability (scVI sensitivity ρ 0.83 → 0.59) | repeat over several scVI seeds and roots |
@@ -298,7 +296,7 @@ docs/v1_report.pdf         original project report
 | Malignant programmes | per-patient NMF meta-programmes (Gavish 2023) |
 | Doublets, spot cell counts | scDblFinder as a second caller; nuclei counts from H&E for cell2location |
 
-Longer-term ideas (histology features, TCGA projection, ambient-RNA sensitivity): [docs/ROADMAP.md](docs/ROADMAP.md).
+Further ideas (histology features, TCGA projection, ambient-RNA sensitivity): [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Authors
 
