@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below, and cite the HLCA, LuCA and method papers listed in DEVELOPMENT_LOG.md."
-title: "lusc-atlas: reproducible single-cell and spatial analysis of lung squamous cell carcinoma"
+title: "lusc-atlas: A Single-Cell and Spatial Atlas of Lung Squamous Cell Carcinoma"
 version: 2.0.0
+date-released: 2026-12-14
 type: software
 repository-code: "https://github.com/archana-b24/sc-spatial-analysis"
 authors:

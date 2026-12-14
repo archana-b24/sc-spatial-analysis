@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lusc-atlas"
-version = "2.0.0.dev0"
+version = "2.0.0"
 description = "Reproducible single-cell + spatial analysis of lung squamous cell carcinoma (LUSC) progression"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
